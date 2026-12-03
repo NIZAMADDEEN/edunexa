@@ -2,13 +2,17 @@
 
 This roadmap is gated by discovery and review. Dates and estimates are intentionally omitted until pilot scope and team capacity are known.
 
-## Milestone 0 — Validate product and policy (recommended next)
+## Milestone 0 — Validate product and policy
 
 Interview representative Nigerian schools across Nursery, Primary, Secondary, and Islamiyya. Confirm terminology, academic calendars, assessment/result rules, approval workflows, report cards, connectivity/device realities, privacy expectations, and willingness to pilot/pay. Resolve initial release boundaries and measurable success criteria.
 
+## Milestone A — Academic validation (current planning milestone)
+
+Use `ACADEMIC_VALIDATION_PLAN.md`, `SCHOOL_VALIDATION_QUESTIONNAIRE.md`, and the workflow and grading specifications to gather practices from the four institution profiles. Record differences and evidence without generalizing one school's practice to all schools. Resolve the standard result lifecycle and obtain school-reviewed illustrative calculation examples. Campuses remain out of the initial release; preserve only future-compatible boundaries.
+
 ## Milestone 1 — Approve domain and security design
 
-Finalize action-level permissions, tenant/campus model, student/guardian identity and linkage, conceptual schema, result state machine, grading examples, threat model, retention, recovery, and environment plan. Review RLS strategy before schema work.
+Finalize action-level permissions, initial no-campus tenant model with future-compatible boundaries, student/guardian identity and linkage, conceptual schema, result state machine, grading examples, threat model, retention, recovery, and environment plan. Review RLS strategy before schema work.
 
 ## Milestone 2 — Figma prototype and usability validation
 

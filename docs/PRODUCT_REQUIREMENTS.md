@@ -1,6 +1,6 @@
 # Product Requirements
 
-**Status:** Initial product baseline for review  
+**Status:** Product baseline with Milestone A decisions incorporated
 **Product:** EduNexa — *Every School. One Smarter System.*
 
 ## Vision
@@ -9,7 +9,7 @@ Give Nigerian schools a dependable, configurable system for student administrati
 
 ## Users and customers
 
-Independent schools and school groups are the customers. A school account may contain several programmes and campuses (campus scope remains an open decision). Users may belong to one or more schools with different roles in each. Platform operations are separate from school operations.
+Independent schools and school groups are the customers. A school account may contain several educational programmes. Multiple campuses are excluded from the initial release; the data model should avoid blocking future campus support. Users may belong to one or more schools with different roles in each. Platform operations are separate from school operations.
 
 Roles in scope: platform administrator, school owner, school administrator, principal, examination officer, teacher, parent/guardian, and student. See `USER_ROLES_AND_PERMISSIONS.md`.
 
@@ -31,16 +31,17 @@ Roles in scope: platform administrator, school owner, school administrator, prin
 - Parent and student portals.
 - Attendance, timetable, fees, communication, and analytics modules.
 - Optional, configurable paid chatbot module, described in `CHATBOT_REQUIREMENTS.md`.
-- Multi-campus operations and integrations, pending discovery.
+- Future campus support and integrations, subject to separate discovery; multiple campuses are excluded from the initial release.
 
 ## Functional requirements
 
 - A school can configure more than one programme, and programme-specific structures may differ.
-- Authorized school staff can define academic levels, classes, arms, subjects, assessment components, grading bands, rounding rules, and report layouts within explicit effective periods.
+- Grading is configured independently by each school. Schools define assessment components and maximum scores, grade boundaries and remarks, handling of missing/absent/exempt scores, and precision/rounding rules. Do not assume programmes within one school need separate grading schemes.
+- Authorized school staff can define academic levels, classes, arms, subjects, assessment components, grading bands, rounding rules, and report layouts within explicit effective periods. Preserve historical configuration versions referenced by published results.
 - A school can import or enter student information, assign students to a programme/class/arm, and record status changes while retaining historical context.
 - Administrators can assign teachers to classes and subjects with effective dates.
 - Teachers can enter only assigned results for the relevant class/subject/term, save drafts, resolve validation errors, and submit for review.
-- Examination officers and designated approvers can review, return, approve, and publish results according to configurable workflow policy. Separation of entry and approval is recommended; exceptions require explicit school policy and audit.
+- Standard result workflow: assigned teacher submits; examination officer reviews and may return or complete review; principal approves or explicitly delegates final approval to a selected staff member; an authorized publisher publishes. A delegated approver must have an active account and required permission, with a defined scope (applicable classes, programmes, academic sessions and/or result batches), start date, and expiry date. The Principal may revoke before expiry; expired or revoked delegation cannot authorize approval. Each delegation and approval is audited, including delegator, delegate, scope, dates, revocation details, actual approving user, and whether the person acted as Principal or delegated approver. A teacher cannot approve results they personally submitted, even when delegated. Delegation is never automatic or unrestricted and does not add an approval stage.
 - Published results are immutable snapshots from the user's perspective. Corrections use a controlled, audited revision and republishing process.
 - Report cards identify the school and academic period, show configured assessment breakdowns and comments where enabled, and are generated from the approved result snapshot.
 - Every school-owned record is scoped to its tenant. Users may hold different permissions in different school memberships.
@@ -69,5 +70,6 @@ Payroll, accounting, government reporting, biometric attendance, payments, messa
 - School-specific academic settings drive calculations and displays; defaults are editable and never silently imposed.
 - Each result transition records actor, time, prior/new state, relevant configuration version, and reason where applicable.
 - An approved report card can be reproduced from its recorded data/configuration versions.
+- Approval is performed by the Principal or an explicitly delegated approver acting within current, scoped authority, and is distinct from teacher submission; teacher self-approval is denied. Publication is a separate permissioned action.
 - Critical teacher tasks are validated on representative Android devices and low-bandwidth conditions before pilot expansion.
 
