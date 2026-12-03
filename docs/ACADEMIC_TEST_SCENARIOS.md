@@ -63,6 +63,25 @@ All numbers and grade bands below are **illustrative only**. They are not verifi
 | W13 | Cross-school user guesses result ID | Deny at server and database policy; no detail leakage. |
 | W14 | Generated report compared with published snapshot | Identity, period, marks, grade, remarks, and version match; artifact remains access-controlled. |
 
+## Delegated approval acceptance cases
+
+For date-based cases, use the school's configured timezone and the documented inclusive local-date interval. Tests must verify server authorization and database enforcement, not only UI behavior.
+
+| ID | Scenario | Expected behavior to verify |
+|---|---|---|
+| D01 | Active staff delegate with required permission approves a reviewed result fully covered by one current delegation | Allow the existing Principal approval transition; record actual actor, delegated capacity, delegation ID, result version, scope and time. |
+| D02 | Result is outside one or more explicitly selected scope identifiers | Deny approval; do not infer scope from a parent programme/class/session or another matching partial selector. Record the denied attempt per audit policy. |
+| D03 | A scope clause omits a required dimension | Deny an incomplete programme/class/session tuple. An exact batch clause is valid by itself; a complete tuple covers only batches in that exact tuple. Omitted dimensions never act as wildcards or infer parent/child scope. |
+| D04 | Approval attempted before start date or after expiry date in the school's timezone | Deny. Verify start and expiry dates are inclusive local dates and that converted UTC boundaries are applied correctly. |
+| D05 | Delegation has been revoked before expiry | Deny subsequent approval immediately after revocation commits; retain delegation and revocation audit details. |
+| D06 | Selected delegate's account or school membership is inactive at approval time | Deny, even if the delegation date range otherwise covers the result. |
+| D07 | Delegate lacks the required approval permission | Deny; delegation must not create unrelated or broader role permissions. |
+| D08 | Two active delegations overlap and each independently covers the result | Permit under one individually matching delegation; record exactly which delegation authorized it. Do not merge scope selectors from separate records. If neither independently covers the result, deny. |
+| D09 | Teacher who submitted the result attempts approval using a valid delegation | Deny based on actual actor versus submitter for that exact version. |
+| D10 | Approval and revocation requests reach the system concurrently | Serialize against the delegation: if approval commits first while valid, it is recorded before revocation; if revocation commits first, approval is denied. Never authorize an approval after committed revocation; audit both outcomes. |
+| D11 | Published result is corrected and republished | Preserve the original publication as superseded; create a new version and require submission, Examination Officer review, Principal or eligible delegated approval, then explicit publication. |
+| D12 | Approval records inspected after a direct Principal approval and after delegated approval | Both identify the actual approving user and capacity; delegated approval also references the one delegation used. |
+
 ## School acceptance record
 
 For each adopted scenario record school/profile, approved configuration version, input, expected output, reviewer role, approval date, exceptions, and evidence. A school-approved example validates that school's policy only; it does not establish a universal rule.
