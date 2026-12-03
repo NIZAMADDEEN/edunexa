@@ -14,6 +14,8 @@ Every delegation scope clause is one of two explicit typed forms:
 | Exact batch | One stable school-owned `ResultBatch` root (`result_batch_id`) | Covers submissions belonging to that root only. It does not use a submission/version ID or transfer to a corrected new root. |
 | Academic context | Complete `programme_id` + `class_id` + `academic_session_id` tuple | Each value must exist in the batch's captured context and match exactly. `class_id` references `SchoolClass`; the programme/class pair must be valid through `ClassProgrammeContext`. The session selector may match across periods within that session. |
 
+The approved rule fixes the conceptual target and valid association. It does not select the logical key, foreign-key, or constraint pattern; that remains for Milestone D design.
+
 All tuple dimensions are mandatory. An omitted dimension is not a wildcard; no parent/child inference or combining of separate grants is allowed. Each grant is independently evaluated. If multiple grants match, record the single grant used. Every target and relationship must be same-school. Explicit Principal assignment, active account/membership and required permission, dates, revocation, Principal authority lifecycle, approval audit, and teacher self-approval prohibition remain in force.
 
 ## 2. Approved academic-context rules

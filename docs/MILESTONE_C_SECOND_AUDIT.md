@@ -118,3 +118,7 @@ These are deliberately not classified as defects because the documents preserve 
 **Ready to close with minor issues carried into logical design.** The original six major inconsistencies are corrected, the model aligns with confirmed requirements, and unresolved school practices are represented as open questions instead of invented rules. N1 can be resolved while defining logical relationships.
 
 Closure does not mean that the context-lifecycle recommendations have become approved requirements, or that the relational design is ready to freeze. Before logical keys, foreign keys, transaction boundaries or RLS mappings are treated as authoritative, product owners must decide the context-lifecycle behavior and the team must canonicalize the delegation class selector. No implementation or security test evidence is claimed.
+
+## Subsequent product-owner decision update — 4 December 2026
+
+The findings above describe the documentation state at the time of this audit. The Product Owner subsequently approved Decisions A, B and C, including the published-result access restriction, in [PRE_MILESTONE_D_DECISION_RECORD.md](PRE_MILESTONE_D_DECISION_RECORD.md). The draft-context guard and new-root rule are therefore no longer open product decisions, and N1's `SchoolClass` selector has been resolved conceptually. Remaining school-validation and operational questions are still open. The original audit findings are retained as historical review evidence; current specifications carry the approved decisions forward.

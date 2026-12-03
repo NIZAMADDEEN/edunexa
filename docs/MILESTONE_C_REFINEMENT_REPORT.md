@@ -74,3 +74,7 @@ No conflict with the confirmed product decisions was introduced. The context-edi
 **Ready for a second independent conceptual-design audit:** Yes. The six major audit findings have been addressed in the documentation, with recommendations and open decisions visible for review.
 
 **Ready to freeze logical relational database design:** Not yet. The model can inform bounded logical-design exploration, but batch shape, context correction policy, calendar/placement needs, identity-link cardinalities, and school-validated entry/completeness rules remain unresolved. Resolve those decisions or explicitly accept documented defaults before freezing keys, constraints and RLS mappings.
+
+## Subsequent product-owner decision update — 4 December 2026
+
+This report records the refinement status before the product-owner approvals. Decisions A, B and C, including the policy for materially incorrect published results, were subsequently approved and are recorded in [PRE_MILESTONE_D_DECISION_RECORD.md](PRE_MILESTONE_D_DECISION_RECORD.md). The context-edit guard, new-root correction rule and conceptual `SchoolClass` selector are no longer open decisions. School-validation questions, parent/student notification, exceptional historical access, and other operational questions remain open. This addendum preserves the report as a dated record and does not indicate implementation.
