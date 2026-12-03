@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # EduNexa
 
 **Every School. One Smarter System.**
@@ -20,3 +21,7 @@ The immediate next milestone is product and pilot validation, followed by an app
 
 Future local configuration names are listed in [`.env.example`](.env.example). Never put real credentials in the repository.
 
+=======
+# edunexa
+Multi-tenant school management SaaS platform for educational institutions
+>>>>>>> origin/main
