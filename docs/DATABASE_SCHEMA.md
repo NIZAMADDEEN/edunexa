@@ -2,6 +2,8 @@
 
 This is a domain model for review, **not a migration**. Names and cardinalities are provisional. Every school-owned entity must be tenant-scoped and protected by RLS.
 
+Milestone C expands this inventory in [CONCEPTUAL_DATA_MODEL.md](CONCEPTUAL_DATA_MODEL.md), with relationship rules in [ENTITY_RELATIONSHIP_SPEC.md](ENTITY_RELATIONSHIP_SPEC.md), tenant ownership constraints in [DATA_OWNERSHIP_AND_RELATIONSHIPS.md](DATA_OWNERSHIP_AND_RELATIONSHIPS.md), modeling trade-offs in [DATABASE_DESIGN_DECISIONS.md](DATABASE_DESIGN_DECISIONS.md), and unresolved inputs in [DATABASE_OPEN_QUESTIONS.md](DATABASE_OPEN_QUESTIONS.md). Read the five together; they remain implementation-independent and do not define SQL tables or migrations.
+
 ## Identity and tenancy
 
 - `users`: application profile keyed to Supabase Auth identity; avoid duplicating auth secrets.
@@ -70,5 +72,5 @@ This is a domain model for review, **not a migration**. Names and cardinalities 
 
 ## Open schema questions
 
-Future campus representation; school-specific result-batch grouping rules and which academic context dimensions are required for each batch type; guardian access across school tenants; student transfer and duplicate identity handling; import identifiers; periods and calendar variants; whether grading schemes may be shared or overridden across programmes (without assuming separate schemes); record retention/deletion; and whether phone/email are mandatory or unique.
+Future campus representation; school-specific result-batch grouping rules and which academic context dimensions are required for each batch type; guardian access across school tenants; student transfer and duplicate identity handling; import identifiers; periods and calendar variants; grading-configuration applicability by programme/level/subject/period (without requiring programme-specific schemes); record retention/deletion; and whether phone/email are mandatory or unique.
 
