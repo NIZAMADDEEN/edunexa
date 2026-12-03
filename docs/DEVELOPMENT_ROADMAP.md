@@ -10,6 +10,10 @@ Interview representative Nigerian schools across Nursery, Primary, Secondary, an
 
 Use `ACADEMIC_VALIDATION_PLAN.md`, `SCHOOL_VALIDATION_QUESTIONNAIRE.md`, and the workflow and grading specifications to gather practices from the four institution profiles. Record differences and evidence without generalizing one school's practice to all schools. Resolve the standard result lifecycle and obtain school-reviewed illustrative calculation examples. Campuses remain out of the initial release; preserve only future-compatible boundaries.
 
+## Milestone B — Security and system architecture specification
+
+Complete and review `SECURITY_ARCHITECTURE.md`, `THREAT_MODEL.md`, `TENANT_ISOLATION_SPEC.md`, `AUTHENTICATION_AND_AUTHORIZATION.md`, `RLS_POLICY_DESIGN.md`, and `SECURITY_TEST_PLAN.md`. The initial shared-database logical isolation decision and future enterprise physical-isolation option are set; define identity/session and support-access operations, data location, retention, monitoring, incident response, availability, and recovery objectives. Refine result-batch context and version relationships and ensure tenant/RLS policy coverage is reviewable before schema sign-off. This milestone produces design artifacts only; no implementation or migrations are implied.
+
 ## Milestone 1 — Approve domain and security design
 
 Finalize action-level permissions, initial no-campus tenant model with future-compatible boundaries, student/guardian identity and linkage, conceptual schema, result state machine, grading examples, threat model, retention, recovery, and environment plan. Review RLS strategy before schema work.

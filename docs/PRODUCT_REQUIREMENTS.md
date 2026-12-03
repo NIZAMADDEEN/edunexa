@@ -11,7 +11,7 @@ Give Nigerian schools a dependable, configurable system for student administrati
 
 Independent schools and school groups are the customers. A school account may contain several educational programmes. Multiple campuses are excluded from the initial release; the data model should avoid blocking future campus support. Users may belong to one or more schools with different roles in each. Platform operations are separate from school operations.
 
-Roles in scope: platform administrator, school owner, school administrator, principal, examination officer, teacher, parent/guardian, and student. See `USER_ROLES_AND_PERMISSIONS.md`.
+Roles in scope: Platform Super Admin, school owner, school administrator, principal, examination officer, teacher, parent/guardian, and student. See `USER_ROLES_AND_PERMISSIONS.md`.
 
 ## Product scope
 
@@ -41,6 +41,7 @@ Roles in scope: platform administrator, school owner, school administrator, prin
 - A school can import or enter student information, assign students to a programme/class/arm, and record status changes while retaining historical context.
 - Administrators can assign teachers to classes and subjects with effective dates.
 - Teachers can enter only assigned results for the relevant class/subject/term, save drafts, resolve validation errors, and submit for review.
+- A result batch has a globally unique, stable, school-owned identifier that is never reassigned. It preserves academic context, a defined collection of student result entries, submission/review history, and versioned approval/publication history. Programme, class, and subject associations are recorded where applicable; batch dimensions may vary by school and programme.
 - Standard result workflow: assigned teacher submits; examination officer reviews and may return or complete review; principal approves or explicitly delegates final approval to a selected staff member; an authorized publisher publishes. A delegated approver must have an active account and required permission, with a defined scope (applicable classes, programmes, academic sessions and/or result batches), start date, and expiry date. The Principal may revoke before expiry; expired or revoked delegation cannot authorize approval. Each delegation and approval is audited, including delegator, delegate, scope, dates, revocation details, actual approving user, and whether the person acted as Principal or delegated approver. A teacher cannot approve results they personally submitted, even when delegated. Delegation is never automatic or unrestricted and does not add an approval stage.
 - Published results are immutable snapshots from the user's perspective. Corrections use a controlled, audited revision and republishing process.
 - Report cards identify the school and academic period, show configured assessment breakdowns and comments where enabled, and are generated from the approved result snapshot.
