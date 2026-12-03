@@ -39,9 +39,29 @@ These recommendations translate confirmed requirements into relationships; they 
 
 ### Configurable academic graph
 
-**Recommendation:** separate academic programme, period/session, level, class, optional arm, subject catalog item, and context-specific subject offering. Use school-defined labels/order and effective/version metadata where historical results need it.
+**Recommendation:** separate academic programme, session, period, level, class, optional arm, subject catalog item, and context-specific subject offering. Represent programme/level applicability through a `ClassProgrammeContext` association rather than requiring every class to have a level or embedding programme identity in a global class label. Use school-defined labels/order and effective/version metadata where historical results need it.
 
-**Trade-off:** normalized configuration supports diverse Nursery, Primary, Secondary, Islamiyya and combined schools, but requires onboarding validation and constraints for incomplete structures. Do not assume all schools use every node.
+**Trade-off:** normalized configuration supports diverse Nursery, Primary, Secondary, Islamiyya and combined schools, but requires onboarding validation and constraints for incomplete structures. Whether a class identity is shared across programme contexts, and whether every class context uses a level, remain open. Do not assume all schools use every node.
+
+### Academic session and period distinction
+
+**Recommendation:** model a school-defined `AcademicSession` as an overarching cycle and `AcademicPeriod` as a term or other configurable subdivision. A session may have zero or more periods; period names, types, ordering, nesting, number, and use are school-configured. The delegation tuple's `academic_session_id` references the session concept, not a term/period.
+
+**Trade-off:** explicit identities clarify enrolment history, result context, and delegated scope while preserving calendar variation. Validate whether every period belongs to a session and whether periods need nesting before logical design; no three-term structure is assumed.
+
+### Student and guardian account links
+
+**Recommendation:** keep the school-owned student academic record independent from authentication. A student can exist without a login. When student portal access is provided, use an optional same-school link from the student to a school membership with student permission. Global account suspension, membership suspension, or link closure blocks future access but does not delete the academic record.
+
+Represent a guardian's relationship through a school-owned `SchoolGuardianProfile` and separate explicit `StudentGuardianLink` records. A profile may optionally reference a global platform identity; that reference is not an authorization grant. Each link is for exactly one learner and one guardian profile, with verification status/source/time on that relationship. Siblings have separate links; one learner's verified link grants no access to another learner.
+
+**Trade-off/open:** this separates authentication and school-specific authority but leaves identity verification, whether one platform identity has multiple school profiles, active student-link uniqueness, and whether one student account can access multiple learner records for explicit validation.
+
+### Draft and submitted result lifecycle
+
+**Recommendation:** distinguish a mutable `ResultDraft` workspace and its draft entries from an immutable `ResultSubmissionVersion`. A draft may be edited and may be submitted once; submission creates a new ordered version and freezes entries, context, actor/time, validation outcome, and configuration references. Review, approval, and publication are events/state projections against that exact immutable version, not copies. A return creates a new correction draft linked to the prior version. Resubmission creates the next version and repeats the approved workflow. Approved and published history never mutates.
+
+**Trade-off:** this keeps classroom edits practical while giving review/approval a stable audit target. Empty/incomplete submission acceptance and the exact result-entry uniqueness grain remain school-validation questions. The recommendation does not set a universal minimum number of entries.
 
 ### Assessment and grading version pinning
 
@@ -54,6 +74,12 @@ These recommendations translate confirmed requirements into relationships; they 
 **Recommendation:** model `ResultBatch` as stable school-owned root and `ResultSubmissionVersion` as an immutable ordered child. Place frozen student/component entries under each version; store review, approval and publication as events against the precise version. Store a calculation snapshot tied to exact inputs/config versions.
 
 **Trade-off:** stable root identity supports scope and correction history; version-level events prevent a later correction from rewriting what was reviewed, approved, or published. The entry uniqueness grain and required batch dimensions must be validated before physical keys are chosen.
+
+### Result-batch context lifecycle
+
+**Recommendation:** one typed context definition belongs to each stable batch root. It distinguishes session from period and may carry applicable period, programme, class/programme context, arm, subject/offering, and assessment-plan references. A school-validated batch type determines required dimensions; never infer missing dimensions. Draft context may be corrected before first submission, but an active delegation that matches the existing or proposed context blocks that edit until the Principal explicitly revokes the matching grant. First submission freezes context for that root. Corrections with unchanged context retain the root and create a new draft/version. A materially wrong submitted context is corrected with a new root, an audited reason, and a relation to the retained prior root.
+
+**Trade-off/open:** this recommendation protects historical interpretation and prevents an active batch-ID or tuple delegation from silently changing meaning. It needs product sign-off. Whether a batch type may span multiple offerings/classes and the exact context dimensions must be learned from schools. This model does not use a context-version path under the same root.
 
 ### Typed delegation scope clauses
 
@@ -69,7 +95,7 @@ These recommendations translate confirmed requirements into relationships; they 
 
 ### Student and guardian boundary
 
-**Recommendation:** initially treat learner records as school-owned and guardian access as an explicit same-school relationship. Do not create a global student profile or infer access across sibling, school, or transfer relationships.
+**Recommendation:** initially treat learner records as school-owned and guardian access as an explicit same-school relationship. Do not create a global student profile or infer access across sibling, school, or transfer relationships. The more specific optional student account link and per-school guardian profile/link model above is the conceptual baseline for review.
 
 **Trade-off:** this protects tenant privacy and keeps ownership clear but leaves duplicate resolution and transfer history unresolved. Those workflows require validated policy before any cross-school identity linkage.
 

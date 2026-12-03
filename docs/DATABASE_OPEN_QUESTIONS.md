@@ -6,23 +6,27 @@
 
 ### Academic structure and calendars
 
-- What exact academic periods do participating schools use, and do they represent sessions, terms, semesters, cycles, or another structure? Which labels and relationships are school-defined?
+- What session names, period types, dates, ordering, nesting and calendar rules do participating schools use? The conceptual model separates an overarching academic session from zero or more school-defined periods, but actual labels and whether periods always belong to a session need validation.
 - Which academic context is mandatory for a learner's placement in each programme? Can a programme operate without levels, classes, arms, or subjects?
 - Can a learner have concurrent enrolments across programmes in the same school? How do shared classes, combined programmes, transfers, repeat placements, re-entry, and partial-period changes work?
 - Are classes and arms stable across sessions, recreated each year, or versioned/effective-dated? When is a class/arm rename considered historical versus display-only?
 - How are subjects cataloged and offered: shared catalog, programme-specific catalogs, elective/required flags, or other school-specific patterns?
 - What does a typical result submission unit contain for each school profile? Is it class + subject + period, a student set, a whole class set, a programme grouping, or something else? Which context dimensions are mandatory for each batch type?
 - Can one batch span multiple classes, subjects, programmes, or sessions? If yes, what is the authorization and correction boundary? Current conceptual design does not assume that it can.
+- Should the proposed guard that blocks draft-context edits while any matching delegation is active be approved as the product behavior? It requires explicit Principal revocation before the edit and must not silently revoke a grant.
 - Which fields form the entry uniqueness grain (student, enrolment, subject offering, component, period, etc.) and how are duplicate attempts represented?
+- Whether to approve the conceptual recommendation that a materially wrong context discovered after submission uses a new batch root linked to the retained old root. The recommended model does not support changing a submitted root's context; a different approach requires explicit product approval and must preserve delegation scope meaning.
+- What incomplete/empty submission policy applies? The conceptual lifecycle now separates editable draft workspaces from immutable submitted snapshots; school validation determines when a draft can be submitted and the minimum required entry set.
 
 ### Student and guardian identity
 
 - What student fields are necessary for each participating school and report? Which are optional, confidential, or not required?
 - How do schools detect duplicates without a national or universal identifier? Who can resolve a suspected duplicate, and is merging ever allowed?
 - What history should follow a student transfer between schools? Does a receiving school receive any data, and under whose authorization?
-- Are guardians represented as authenticated users, school-specific contacts, or both? What evidence verifies a parent/guardian relationship, how is it revoked, and who can change it?
-- Can one guardian be linked to more than one learner or to learners in more than one school? What must never be visible across those links?
-- What happens to parent/student access when the school relationship, enrolment, guardian link, or account changes?
+- What evidence verifies a guardian-to-learner relationship, how is it revoked, and who can change it? Verification status belongs to each explicit school-scoped link; verification method and acceptable evidence require school/privacy review.
+- Can a single authenticated guardian identity be associated with multiple school-specific guardian profiles? If so, what identity fields may be shared while keeping relationships and authorization separate by school?
+- Should a student membership ever link to multiple student records, or may a student record have more than one active login? The recommended baseline is one active student link per learner; exceptions require an approved product decision. Student login remains optional.
+- What happens to parent/student access when the school relationship, enrolment, guardian link, membership, or account changes? The academic record remains; access links/status must be rechecked and revocable.
 
 ### Grading and result policy
 
