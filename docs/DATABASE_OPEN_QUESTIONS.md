@@ -1,6 +1,6 @@
 # Database Open Questions
 
-**Status:** Unresolved product, school-validation, privacy, and physical-design questions after Milestone C conceptual modeling. This list is not permission to assume an answer. Confirmed product decisions remain in their source documents and are summarized in [DATABASE_DESIGN_DECISIONS.md](DATABASE_DESIGN_DECISIONS.md).
+**Status:** Unresolved product, school-validation, privacy, and physical-design questions after Milestone C conceptual modeling. This list is not permission to assume an answer. Confirmed product decisions remain in their source documents and are summarized in [DATABASE_DESIGN_DECISIONS.md](DATABASE_DESIGN_DECISIONS.md) and [PRE_MILESTONE_D_DECISION_RECORD.md](PRE_MILESTONE_D_DECISION_RECORD.md).
 
 ## Questions requiring school validation
 
@@ -13,9 +13,7 @@
 - How are subjects cataloged and offered: shared catalog, programme-specific catalogs, elective/required flags, or other school-specific patterns?
 - What does a typical result submission unit contain for each school profile? Is it class + subject + period, a student set, a whole class set, a programme grouping, or something else? Which context dimensions are mandatory for each batch type?
 - Can one batch span multiple classes, subjects, programmes, or sessions? If yes, what is the authorization and correction boundary? Current conceptual design does not assume that it can.
-- Should the proposed guard that blocks draft-context edits while any matching delegation is active be approved as the product behavior? It requires explicit Principal revocation before the edit and must not silently revoke a grant.
 - Which fields form the entry uniqueness grain (student, enrolment, subject offering, component, period, etc.) and how are duplicate attempts represented?
-- Whether to approve the conceptual recommendation that a materially wrong context discovered after submission uses a new batch root linked to the retained old root. The recommended model does not support changing a submitted root's context; a different approach requires explicit product approval and must preserve delegation scope meaning.
 - What incomplete/empty submission policy applies? The conceptual lifecycle now separates editable draft workspaces from immutable submitted snapshots; school validation determines when a draft can be submitted and the minimum required entry set.
 
 ### Student and guardian identity
@@ -33,7 +31,9 @@
 - At which scope can a school choose a grading configuration (school, programme, level, subject, offering, period, or another scope)? Existing product direction does not require programme-specific overrides.
 - Which calculation methods and component structures are actually used by participating schools? Are weighted/normalized methods needed, and what exact precision and rounding behavior applies?
 - What are the explicit consequences of missing, absent, exempt, blank, incomplete, and numeric-zero entries in each validated school workflow?
-- What is the approved handling of corrections, returned work, rejected/withdrawn batches, partial publication, publication withdrawal, and family-visible correction history?
+- Beyond the approved handling of materially incorrect academic context, what is the policy for rejected/withdrawn batches, partial publication, other publication withdrawal cases, and family-visible correction history?
+- For a materially incorrect published result, what notification is sent to parents/students, and what exceptional historical access should be available after normal access is restricted? The approved policy preserves the publication and audit history, records invalidation/withdrawal status, and restricts normal access.
+- Who is the responsible authority for classifying a context error as material and authorizing the correction record? The approved definition is based on change to academic identity or authorization meaning; operational responsibility remains to be specified.
 - Which report fields and calculations must be reproducible, and which version of report template/branding should historical report artifacts preserve?
 - How long must drafts, raw entries, submitted versions, rejected results, published snapshots, reports, approvals, and audit records be kept? What are deletion, legal hold, export, and school offboarding rules?
 
@@ -77,6 +77,9 @@ These questions follow conceptual sign-off and must not become implementation as
 - Delegation is explicit, scoped, time-limited, revocable and auditable; scope is exact batch ID or complete programme/class/session tuple; no inferred, wildcard, or combined scopes.
 - Result batch has a stable globally unique school-owned root identity, context as applicable, defined entry collection, and versioned submission/review/approval/publication history. Correction keeps the root only when context remains unchanged and needs a new approval cycle.
 - Multiple campuses are deferred from the first release.
+- Product Owner approved on 2026-12-04: block draft-context edits when an active delegation matches the old or proposed context until the Principal explicitly revokes each matching grant; audit the attempted change and revocations.
+- Product Owner approved on 2026-12-04: a material context error discovered after submission requires a new stable batch root linked to the preserved original. Materiality changes academic identity or authorization meaning. A materially incorrect published result is marked invalidated/withdrawn and restricted from normal access while retained for authorized historical/audit access.
+- Product Owner approved on 2026-12-04: delegation tuple class selector is `SchoolClass` via `class_id`; programme/class must be associated through a valid same-school `ClassProgrammeContext`, and the tuple also requires `programme_id` and `academic_session_id`.
 
 ## How to close this list
 

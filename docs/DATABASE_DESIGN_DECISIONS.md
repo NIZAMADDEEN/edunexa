@@ -1,6 +1,6 @@
 # Database Design Decisions
 
-**Status:** Milestone C conceptual decisions for review. Decisions labeled confirmed come from approved project requirements; recommendations are not settled product policy.
+**Status:** Milestone C conceptual decisions. Entries marked confirmed include product-owner approvals recorded on 2026-12-04; remaining recommendations are not settled product policy. See [PRE_MILESTONE_D_DECISION_RECORD.md](PRE_MILESTONE_D_DECISION_RECORD.md).
 
 ## Confirmed architectural and product decisions
 
@@ -20,10 +20,14 @@
 | Missing, absent, exempt, blank, and numeric zero are distinct | Confirmed | Result inputs carry either a numeric value or an explicit configured state; no implicit missing-to-zero conversion. |
 | Published results and grading configuration history preserved | Confirmed | Snapshots reference immutable input and configuration versions; correction creates a new cycle and retains superseded versions/publications. |
 | Multiple campuses deferred | Confirmed | No campus entity/scope is needed for release one. Keep the school as the tenant root. |
+| Draft context edit guard with active delegations | Product Owner approved 2026-12-04 | Block a draft context change when any active grant matches the existing or proposed context; the Principal must explicitly revoke each matching grant. Audit attempt and revocations. |
+| Material academic-context error after submission | Product Owner approved 2026-12-04 | Preserve the original root/history and create a linked new stable root with corrected context, classification, reason, responsible authority and correction history. Do not alter submitted context under the original root. |
+| Materially incorrect published result | Product Owner approved 2026-12-04 | Preserve historical snapshot and approval/publication/audit records, record invalidation/withdrawal, and restrict normal access; retain authorized historical/audit access. Parent/student notification and exceptional historical access remain open. |
+| Delegation class selector | Product Owner approved 2026-12-04 | Conceptual target is `SchoolClass`, referenced by `class_id`; its association to `programme_id` must be valid through `ClassProgrammeContext`. The complete tuple also requires `academic_session_id`. |
 
 ## Proposed conceptual modeling choices
 
-These recommendations translate confirmed requirements into relationships; they require review before physical design.
+These recommendations translate confirmed requirements into relationships; they require review before physical design. Product-owner-approved conceptual rules are identified separately and are not recommendations.
 
 ### Tenant key on school-owned records
 
@@ -77,13 +81,13 @@ Represent a guardian's relationship through a school-owned `SchoolGuardianProfil
 
 ### Result-batch context lifecycle
 
-**Recommendation:** one typed context definition belongs to each stable batch root. It distinguishes session from period and may carry applicable period, programme, class/programme context, arm, subject/offering, and assessment-plan references. A school-validated batch type determines required dimensions; never infer missing dimensions. Draft context may be corrected before first submission, but an active delegation that matches the existing or proposed context blocks that edit until the Principal explicitly revokes the matching grant. First submission freezes context for that root. Corrections with unchanged context retain the root and create a new draft/version. A materially wrong submitted context is corrected with a new root, an audited reason, and a relation to the retained prior root.
+**Approved conceptual rule (Product Owner, 2026-12-04):** one typed context definition belongs to each stable batch root. It distinguishes session from period and may carry applicable period, programme, `SchoolClass`, class/programme context, arm, subject/offering, and assessment-plan references. A school-validated batch type determines required dimensions; never infer missing dimensions. A draft context edit is blocked if an active delegation matches the existing or proposed context until the Principal explicitly revokes each matching grant. First submission freezes context for that root. Corrections with unchanged context retain the root and create a new draft/version. A material error changes academic identity or authorization meaning and requires a new root linked to the retained prior root, with classification, responsible authority, reason and correction history. A materially incorrect published result is restricted from normal access while historical data/events are retained and marked invalidated/withdrawn.
 
-**Trade-off/open:** this recommendation protects historical interpretation and prevents an active batch-ID or tuple delegation from silently changing meaning. It needs product sign-off. Whether a batch type may span multiple offerings/classes and the exact context dimensions must be learned from schools. This model does not use a context-version path under the same root.
+**Remaining open:** This rule protects historical interpretation and grant scope. Whether a batch type spans multiple offerings/classes and the exact context dimensions must be learned from schools. Parent/student notification and exceptional historical access for invalidated publications remain product decisions. This model does not use a context-version path under the same root.
 
 ### Typed delegation scope clauses
 
-**Recommendation:** represent each grant as one delegator, one delegate, one required permission, captured timezone/date boundaries, lifecycle metadata, and one-or-more typed clauses. A clause is exactly one stable batch ID or a complete programme/class/session tuple. Use typed same-school references rather than a generic unchecked object ID.
+**Recommendation:** represent each grant as one delegator, one delegate, one required permission, captured timezone/date boundaries, lifecycle metadata, and one-or-more typed clauses. A clause is exactly one stable batch ID or a complete `programme_id` + `class_id` (`SchoolClass`) + `academic_session_id` tuple. Enforce a valid same-school programme/class association through `ClassProgrammeContext`; use typed same-school references rather than an unchecked object ID.
 
 **Trade-off:** typed clauses make validation and same-school enforcement explicit, at the cost of more structured relationships. No clause means no authority. Multiple clauses enumerate independent grants; separate delegations never union to create a new scope.
 
